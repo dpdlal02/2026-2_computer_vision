@@ -1,0 +1,8 @@
+Validation performed on CPU with PyTorch 2.15.0+cpu.
+4 unittest tests passed.
+- Single stage exactly matches original DetailDinoSegmenter under identical weights.
+- Both stages: 280x280 output; CNN 140/70 shapes; only last 4 backbone blocks receive gradients.
+- Both stages: checkpoint save/strict reload and matching predictions.
+- Synthetic CSV/image data: one training epoch + threshold-based evaluation for each stage.
+- train.py/evaluate.py CLI help passed. Python files and notebook cells parse.
+No real DINO download, full CASIA training, or Colab GPU run performed during this validation.

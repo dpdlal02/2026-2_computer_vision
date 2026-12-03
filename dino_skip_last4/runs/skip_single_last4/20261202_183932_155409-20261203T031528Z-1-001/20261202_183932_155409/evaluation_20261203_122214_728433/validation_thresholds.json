@@ -1,0 +1,442 @@
+{
+  "selected": 0.15,
+  "scores": {
+    "0.05": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.4041368998592649,
+        "iou": 0.3247759436057426,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3929897446668543,
+        "iou": 0.3107497366127049,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.45670338659994586,
+        "iou": 0.39091913540624434,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.1": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.40790260080996443,
+        "iou": 0.3320431112095013,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3973322884965158,
+        "iou": 0.3185135501837485,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4577488775037758,
+        "iou": 0.39584427643878667,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.15": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.4082522365991802,
+        "iou": 0.33476813598295857,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3977645772463115,
+        "iou": 0.3212220455318068,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.45770874786123755,
+        "iou": 0.3986472487967235,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.2": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.4070175237562553,
+        "iou": 0.3355124204210418,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.39650620511393686,
+        "iou": 0.32189043263408557,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4565856048048352,
+        "iou": 0.39974944125953094,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.25": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.4048541407219784,
+        "iou": 0.33512957992447884,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.39420133927369644,
+        "iou": 0.32135580030548444,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4550894102967199,
+        "iou": 0.4000824034218939,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.3": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.4025651684427527,
+        "iou": 0.3344061149476013,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3918444307172896,
+        "iou": 0.3205468553880271,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4531208041873385,
+        "iou": 0.39976203502755436,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.35": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.4002198194447246,
+        "iou": 0.3332913090642339,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3892570714984668,
+        "iou": 0.319242620939027,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4519166994658033,
+        "iou": 0.3995405148311408,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.4": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.3980542880645188,
+        "iou": 0.3321908301008143,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.38685052894150607,
+        "iou": 0.3180147510474429,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.45088770118382376,
+        "iou": 0.39904077151916384,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.45": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.39584396004165123,
+        "iou": 0.3309745096469539,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3844255036179269,
+        "iou": 0.3167114708836619,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4496898182750961,
+        "iou": 0.39823452577581125,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.5": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.3933985037070642,
+        "iou": 0.329445851549343,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3817430257059077,
+        "iou": 0.315078543767039,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.44836208133996924,
+        "iou": 0.39719756766001196,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.55": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.39074884142955235,
+        "iou": 0.32765977240255717,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3789507533209131,
+        "iou": 0.3132621962169026,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.44638492358891985,
+        "iou": 0.3955542248074576,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.6": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.38792943380312395,
+        "iou": 0.32564421231744173,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.375957075159061,
+        "iou": 0.3111705260845178,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.44438732113444024,
+        "iou": 0.3938975758276029,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.65": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.38495621771389427,
+        "iou": 0.3234026778061804,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3728941288452262,
+        "iou": 0.3089507699044201,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4418372446337895,
+        "iou": 0.39155334153899113,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.7": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.38158534542806144,
+        "iou": 0.3207410945538457,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3695505840480072,
+        "iou": 0.30643349623887217,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.43833750448498365,
+        "iou": 0.3882112395489661,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.75": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.377379916080057,
+        "iou": 0.31731042511575397,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.36549906279556393,
+        "iou": 0.3032991675642253,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4334062928432057,
+        "iou": 0.3833831200401197,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.8": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.37183049878277674,
+        "iou": 0.31261922837833966,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.36020932655434,
+        "iou": 0.2990189124105129,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4266323011541303,
+        "iou": 0.37675405171681703,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.85": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.36491972780686344,
+        "iou": 0.30692343807531863,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3536382419793265,
+        "iou": 0.29378061767747876,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4181196756798561,
+        "iou": 0.36890085583375953,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.9": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.35531510571161135,
+        "iou": 0.2989919367082335,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.34431243654491356,
+        "iou": 0.286285427523891,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.4072002416839803,
+        "iou": 0.3589118476657703,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    },
+    "0.95": {
+      "all": {
+        "count": 583,
+        "pixel_f1": 0.33862805083418734,
+        "iou": 0.2847875998797703,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Copy-Move": {
+        "count": 481,
+        "pixel_f1": 0.3282103130529226,
+        "iou": 0.27279230355188266,
+        "auroc": null,
+        "auroc_defined_count": 0
+      },
+      "Splicing": {
+        "count": 102,
+        "pixel_f1": 0.3877548339007402,
+        "iou": 0.34135365413186775,
+        "auroc": null,
+        "auroc_defined_count": 0
+      }
+    }
+  }
+}

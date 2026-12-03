@@ -1,0 +1,148 @@
+{
+  "checkpoint": "C:\\Users\\LG\\Desktop\\dino_skip_last4\\dino_skip_last4\\runs\\skip_single_last4\\20261202_183932_155409-20261203T031528Z-1-001\\20261202_183932_155409\\best.pt",
+  "checkpoint_sha256": "8bad372a10b1fb2dcc724f6fe8132474c3eee156abe985441d977b98ac728d50",
+  "epoch": 31,
+  "threshold": 0.15,
+  "aggregation": "Per-image macro mean over valid pixels; AUROC undefined for one-class GT",
+  "jpeg_protocol": "Recompression of already resized/padded 280x280 RGB; 4:2:0 subsampling",
+  "config": {
+    "data_root": ".\\processed\\casia2_280_20261107_211132_952717",
+    "image_size": 280,
+    "batch_size": 8,
+    "num_workers": 0,
+    "head_channels": 128,
+    "feature_layers": [
+      2,
+      5,
+      8,
+      11
+    ],
+    "dropout": 0.1,
+    "dino_repo": null,
+    "augment": true,
+    "train_jpeg_probability": 0.0,
+    "train_jpeg_min": 60,
+    "train_jpeg_max": 100,
+    "types": [
+      "Copy-Move",
+      "Splicing"
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "seed": 42,
+    "device": "cuda",
+    "output_dir": "runs/skip_single_last4",
+    "epochs": 50,
+    "patience": 15,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "bce_weight": 1.0,
+    "dice_weight": 1.0,
+    "pos_weight": 1.0,
+    "selection_threshold": 0.5,
+    "threshold_candidates": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "jpeg_qualities": [
+      null
+    ],
+    "visualization_count": 12,
+    "log_every": 50,
+    "dino_weights": ".cache/dinov2_vits14_pretrain.pth",
+    "architecture": "skip",
+    "backbone_learning_rate": 1e-05,
+    "unfreeze_last_n": 4,
+    "cosine_t_max": 50,
+    "eta_min": 1e-06,
+    "early_stopping_start_epoch": 15,
+    "learning_rate_candidates": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "skip_stages": 1,
+    "detail_channels": 64
+  },
+  "results": {
+    "clean": {
+      "metrics": {
+        "all": {
+          "count": 583,
+          "pixel_f1": 0.3983685477373305,
+          "iou": 0.3312536170874047,
+          "auroc": 0.8153995907055389,
+          "auroc_defined_count": 583
+        },
+        "Copy-Move": {
+          "count": 481,
+          "pixel_f1": 0.35892018962706074,
+          "iou": 0.2932842204696344,
+          "auroc": 0.8088840052025612,
+          "auroc_defined_count": 481
+        },
+        "Splicing": {
+          "count": 102,
+          "pixel_f1": 0.584394628629877,
+          "iou": 0.510305379569243,
+          "auroc": 0.8461250478323259,
+          "auroc_defined_count": 102
+        }
+      },
+      "metrics_at_0_5": {
+        "all": {
+          "count": 583,
+          "pixel_f1": 0.38768439047765635,
+          "iou": 0.32825811521958004,
+          "auroc": 0.8153995907055389,
+          "auroc_defined_count": 583
+        },
+        "Copy-Move": {
+          "count": 481,
+          "pixel_f1": 0.35000331561781906,
+          "iou": 0.29225400755061276,
+          "auroc": 0.8088840052025612,
+          "auroc_defined_count": 481
+        },
+        "Splicing": {
+          "count": 102,
+          "pixel_f1": 0.5653765180029674,
+          "iou": 0.4980421915801024,
+          "auroc": 0.8461250478323259,
+          "auroc_defined_count": 102
+        }
+      },
+      "loss": {
+        "bce": 0.3122186549292339,
+        "dice": 0.619082359261619,
+        "total": 0.9313010141908529
+      }
+    }
+  }
+}
