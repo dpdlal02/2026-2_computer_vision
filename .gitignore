@@ -14,3 +14,18 @@ processed/
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
+
+# Logs
+**/runs/
+
+# Dataset
+data/CASIA2/
+data/processed/
+
+# Generated data analysis results
+results/eda/
+results/preprocessing/
+
+# U-Net experiment outputs
+results/unet/
+results/unet_bn/

@@ -1,0 +1,6 @@
+torch>=2.2
+numpy>=1.24
+Pillow>=10
+PyYAML>=6
+certifi>=2026.10.23
+matplotlib>=3.8

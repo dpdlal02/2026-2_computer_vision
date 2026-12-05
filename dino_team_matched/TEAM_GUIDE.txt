@@ -1,0 +1,57 @@
+U-Net 공통 조건 정렬본 — DINOv2 + SegFormer 방식 baseline
+
+이 버전은 이전 공유 ZIP을 대체합니다. 기존 실험 폴더/결과는 수정하지 않았습니다.
+과거 수치는 다른 학습 조건에서 나온 결과이므로 이 설정으로 재실행한 결과와 구분하세요.
+
+공통 조건
+입력 280x280, batch 8, AdamW betas=(0.9,0.999), weight decay 1e-4.
+Loss=valid 픽셀 평균 BCEWithLogits + 이미지별 soft Dice 평균 (1:1), pos_weight=1.
+GT/valid는 0/1 그대로. Dice는 예측/정답 모두 valid로 마스킹. RGB만 /255 후 ImageNet 정규화.
+Train 증강: 0/90/180/270도 균등 회전 + 좌우 반전 p=.5, 이미지/GT/valid 동기 적용.
+Val/test 증강 없음. JPEG 증강은 끔. 기본 test 조건은 clean만 사용.
+Gradient clipping max norm 1.0, seed 42.
+CosineAnnealingLR, eta_min=1e-6, T_max=50, warm-up 없음. epoch 종료 후 1회 step.
+최대 50 epoch. best는 전체 학습 중 val 이미지별 macro F1 @threshold .5 최대 모델.
+Early stopping patience=15. epoch 1~15에는 stale 카운트를 누적하지 않고 epoch 16부터 누적.
+동점은 개선으로 세지 않음. 따라서 성능이 계속 같다면 가장 이른 종료는 epoch 30.
+최종 threshold는 val macro F1 최대 (0.05~0.95, 간격 .05). 동점은 .5에 가까운 값, 그다음 낮은 값.
+선택 threshold는 test에 고정. 동일 test 583장, 최종 280x280 GT/valid, valid 영역만 이미지별 F1/IoU/AUROC 평균.
+평가에는 선택 threshold 결과와 고정 .5 결과를 모두 저장.
+둘 다 빈 마스크이면 F1/IoU=1. GT가 한 클래스뿐이면 AUROC 제외하고 정의된 수를 보고.
+
+모델별 차이 (표에서 허용된 차이)
+DINOv2 사전학습, backbone LayerNorm + head GroupNorm, ImageNet mean/std,
+20x20 logits bilinear 확대. U-Net의 BatchNorm이나 RGB/255만 쓰는 방식으로 바꾸지 않습니다.
+U-Net LR=3e-4, max epoch/T_max=150, stopping 시작=60은 U-Net 담당 설정입니다.
+DINO의 head LR은 {1e-4,3e-4,1e-3}을 validation으로 고릅니다.
+설정 파일의 learning_rate=3e-4는 단독 실행 기본값이며 탐색 완료를 뜻하지 않습니다.
+
+역할/실험
+last_0.yaml: backbone 전체 고정, head만 학습 (표의 기본 baseline).
+last_2/3/4.yaml: 뒤 2/3/4개 block을 풀어 학습하는 별도 partial fine-tuning 실험.
+partial 모드의 backbone LR=1e-5, head LR은 위 후보로 탐색. 그룹별 cosine eta_min은 동일 1e-6.
+앞 블록/patch embedding/position embedding/final norm은 고정. feature_layers는 특징 추출 위치이지 학습 블록 수가 아닙니다.
+한 명이 last_4 + 취합, 다른 한 명이 last_2/last_3 담당 권장. last_0은 동일 조건 기준 실험으로 확보.
+
+실행
+python -m pip install -r requirements.txt
+python prepare_weights.py
+각 configs/*.yaml의 data_root를 공유된 280 전처리 폴더로 변경.
+python -u train.py search --config configs/last_4.yaml
+=> LR 3종을 모두 validation으로만 비교하고 lr_search.json에 선택 checkpoint를 저장. Test는 실행하지 않음.
+단독 학습: python -u train.py train --config configs/last_4.yaml
+최종 설정 확정 후에만: python -u train.py evaluate --checkpoint 실제선택된/best.pt
+all 명령은 바로 test까지 실행하므로 LR/블록 수 탐색 단계에서 쓰지 마세요.
+
+출력
+history.json: epoch별 loss, val F1, 실제 learning_rates.
+best.pt/last.pt: model/optimizer/scheduler 상태.
+최종 평가 summary.json의 results.clean.metrics: 선택 threshold 결과.
+results.clean.metrics_at_0_5: 고정 .5 결과.
+comparison.csv와 comparison_threshold_0_5.csv, 각각의 이미지별 CSV 저장.
+
+공통 함수 관련 한계
+U-Net 원본 loss/평가 파일은 전달받지 못했습니다. 현재 코드는 표와 기존 전처리 합의의 수식/집계 규칙을 맞춘 것입니다.
+U-Net과 '정확히 같은 소스 함수'를 쓰는지까지는 확인하지 못했습니다.
+팀에서 metrics.py를 공통 모듈로 채택하거나 U-Net 담당자의 실제 함수와 대조해야 합니다.
+이 패키지로 새 성능 실험은 아직 실행하지 않았으며 이전 980 가중치는 포함하지 않습니다.

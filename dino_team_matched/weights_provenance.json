@@ -1,0 +1,5 @@
+{
+  "source": "https://huggingface.co/timm/vit_small_patch14_dinov2.lvd142m/resolve/main/pytorch_model.bin",
+  "sha256": "120606d7ac0927e8fe3661d1f0f6705f80e5202203547e79d7d88d9bfa80e648",
+  "conversion": "Only added zero mask_token [1,384]; unused in unmasked feature extraction. All other keys/shapes match official DINOv2 ViT-S/14."
+}
