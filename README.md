@@ -218,7 +218,7 @@ CNN 기반 U-Net과 Transformer 기반 DINOv2의 초기 성능을 비교한 후,
 | Metric | Description |
 | --- | --- |
 | Pixel F1 | Precision과 Recall의 조화평균 |
-| IoU | 예측 조작 영역과 실제 조작 영역의 교집합 대비 합집합 비율 |
+| IoU | 예측 조작 영역과 실제 조작 영역의 합집합에 대한 교집합의 비율 |
 | AUROC | 픽셀별 조작 확률의 정상/조작 영역 구분 능력 |
 
 모든 평가지표는 Valid Mask를 적용하여 패딩 영역을 제외한 실제 이미지 영역에서 계산합니다.

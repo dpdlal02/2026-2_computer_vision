@@ -14,7 +14,7 @@ U-Net의 Encoder-Decoder 구조와 Skip Connection을 활용하여 이미지 내
 | Architecture | CNN-based Encoder-Decoder |
 | Input Size | 3 × 280 × 280 |
 | Encoder Channels | 32 → 64 → 128 → 256 → 512 |
-| Convolution Block | 3×3 Conv + BatchNorm + ReLU |
+| Convolution Block | [3×3 Conv → BatchNorm → ReLU] × 2 |
 | Downsampling | Max Pooling |
 | Upsampling | Bilinear Interpolation |
 | Skip Connection | Encoder-Decoder Concatenation |
@@ -131,7 +131,7 @@ Validation F1이 가장 높은 Threshold를 선택하며, 동일한 성능을 �
 | Metric | Description |
 | --- | --- |
 | Pixel F1 | 예측 조작 영역과 실제 조작 영역의 일치 정도 |
-| IoU | 예측 영역과 실제 영역의 교집합 대비 합집합 비율 |
+| IoU | 예측 영역과 실제 영역의 합집합에 대한 교집합의 비율 |
 | AUROC | 픽셀별 조작 확률의 정상/조작 영역 구분 능력 |
 | Precision | 조작 영역으로 예측한 픽셀 중 실제 조작 픽셀의 비율 |
 | Recall | 실제 조작 픽셀 중 올바르게 탐지한 픽셀의 비율 |
@@ -148,7 +148,7 @@ Validation F1이 가장 높은 Threshold를 선택하며, 동일한 성능을 �
 | --- | --- |
 | Overall | All Images |
 | Manipulation Type | Copy-Move, Splicing |
-| Manipulation Area | 0–1%, 1–5%, 5–20%, >20% |
+| Manipulation Area | 0–1%, 1–5%, 5–10%, 10-20%, >20% |
 
 조작 영역 비율은 Valid Mask로 정의된 실제 이미지 영역에서 Ground Truth Mask의 조작 픽셀이 차지하는 비율로 계산합니다.
 
@@ -292,10 +292,10 @@ CFG["resume"] = True
 
 ## 7. Experiment Outputs
 
-학습 및 평가 결과는 프로젝트 루트의 `results/unet/`에 저장됩니다.
+실험 결과는 실행 시각을 기반으로 생성된 고유한 RUN_ID 디렉터리에 저장되며, 기존 실험 결과를 덮어쓰지 않습니다.
 
 ```text
-results/unet/
+results/unet/<RUN_ID>/
 ├── checkpoints/
 │   ├── best_model.pth
 │   └── last_model.pth
