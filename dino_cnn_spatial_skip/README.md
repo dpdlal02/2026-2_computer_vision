@@ -112,15 +112,11 @@ python -m pip install -r requirements.txt
 
 ### Pretrained Weights
 
-DINOv2 ViT-S/14 사전학습 가중치를 다음 경로에 저장합니다.
+사전학습 가중치는 `dinov2/prepare_weights.py`를 실행하여 준비할 수 있습니다.
 
-```text
-.cache/dinov2_vits14_pretrain.pth
-```
+`dinov2/.cache/dinov2_vits14_pretrain.pth`에 생성된 가중치를 `dino_cnn_spatial_skip/.cache/` 디렉터리로 복사한 후 학습을 수행합니다.
 
-가중치 경로는 각 YAML 설정 파일의 `dino_weights`에서 변경할 수 있습니다.
-
-사전학습 가중치는 저장소에 포함하지 않으므로 별도로 준비해야 합니다.
+또는 YAML 설정 파일의 `dino_weights`를 기존 사전학습 가중치 파일의 경로로 변경하여 사용할 수 있습니다.
 
 ## 6. Training
 
@@ -139,8 +135,6 @@ python train.py train --config configs/dino_skip_two.yaml --data-root "DATA_PATH
 `DATA_PATH`에는 전처리된 CASIA v2 데이터 폴더의 경로를 입력합니다.
 
 학습 설정은 `configs/` 내부의 YAML 파일에서 변경할 수 있으며, GPU 환경에서의 실행을 권장합니다.
-
-최종 실험에서는 별도의 Learning Rate Search 없이 Partial Fine-tuning 실험에서 선정한 0.001을 Head/CNN의 초기 Learning Rate로 사용합니다.
 
 ## 7. Evaluation
 
@@ -212,4 +206,4 @@ python -m unittest test_skip -v
 - 체크포인트 저장 및 복원
 - 학습 및 평가 파이프라인 동작
 
-해당 테스트는 코드의 기능적 검증을 목적으로 하며, 실제 데이터셋에서의 모델 성능을 검증하지는 않습니다. 테스트 실행 환경에 따라 사전학습 가중치 파일이 필요할 수 있습니다.
+해당 테스트는 코드의 기능적 검증을 목적으로 하며, 실제 데이터셋에서의 모델 성능을 검증하지는 않습니다. 

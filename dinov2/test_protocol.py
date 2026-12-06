@@ -47,7 +47,8 @@ class Tests(unittest.TestCase):
    self.assertTrue((out/'comparison_threshold_0_5.csv').exists())
  def test_configs(self):
   for n in [0,2,3,4]:
-   c=yaml.safe_load(Path(f'configs/last_{n}.yaml').read_text())
+   config_path = 'configs/dino_feature_fusion.yaml' if n == 0 else f'configs/dino_ft_last{n}.yaml'
+   c=yaml.safe_load(Path(config_path).read_text())
    self.assertEqual(c['threshold_candidates'],[round(i*.05,2) for i in range(1,20)])
    self.assertEqual((c['image_size'],c['batch_size'],c['epochs'],c['cosine_t_max']),(280,8,50,50))
 

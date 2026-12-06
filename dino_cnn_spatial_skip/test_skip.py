@@ -118,7 +118,8 @@ class SkipTests(unittest.TestCase):
                     writer = csv.DictWriter(stream, fieldnames=rows[0]); writer.writeheader(); writer.writerows(rows)
             for stages in (1, 2):
                 c = dict(self.c, skip_stages=stages, image_size=28, epochs=1, batch_size=2,
-                         data_root=str(root), device='cpu', head_channels=8, detail_channels=4)
+                         data_root=str(root), device='cpu', head_channels=8, detail_channels=4,
+                         dino_weights=None)
                 with patch('torch.hub.load', side_effect=lambda *a, **kw: FakeBackbone()):
                     checkpoint = fit(c, root / f'run{stages}')
                 saved = torch.load(checkpoint, map_location='cpu', weights_only=True)
