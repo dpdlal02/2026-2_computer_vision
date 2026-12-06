@@ -96,7 +96,7 @@ dino_cnn_spatial_skip/
 | Random Seed | 42 |
 | Model Selection | Validation Macro Pixel F1 |
 
-Head/CNN의 초기 Learning Rate는 Partial Fine-tuning 실험에서 Validation F1을 기준으로 선정한 0.001을 사용합니다.
+Head/CNN의 초기 Learning Rate는 Partial Fine-Tuning Last 4 Blocks 실험에서 Validation F1을 기준으로 선정한 0.001을 사용합니다. CNN Spatial Skip Connection 실험에서는 별도의 Learning Rate Search를 수행하지 않으며, Single-stage와 Two-stage에 동일한 초기 Learning Rate를 적용합니다.
 
 Single-stage와 Two-stage는 동일한 학습 조건에서 비교하며, DINOv2 사전학습 가중치로 Backbone을 초기화하고 Decoder와 CNN 모듈은 새로 초기화합니다.
 

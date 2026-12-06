@@ -27,7 +27,7 @@ std:
 - 0.225
 seed: 42
 device: auto
-output_dir: runs/last_4
+output_dir: runs/dino_feature_fusion
 epochs: 50
 patience: 15
 learning_rate: 0.0003
@@ -64,7 +64,7 @@ log_every: 50
 dino_weights: .cache/dinov2_vits14_pretrain.pth
 architecture: baseline
 backbone_learning_rate: 1.0e-05
-unfreeze_last_n: 4
+unfreeze_last_n: 0
 cosine_t_max: 50
 eta_min: 1.0e-06
 early_stopping_start_epoch: 15

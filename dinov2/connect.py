@@ -15,7 +15,7 @@ def make_loaders(config):
             for split in ('train', 'val', 'test')}
 
 
-def load_config(path='configs/default.yaml'):
+def load_config(path='configs/dino_base.yaml'):
     with open(path, encoding='utf-8') as f:
         config = yaml.safe_load(f)
     assert config['batch_size'] > 0 and config['num_workers'] >= 0
@@ -28,7 +28,7 @@ def load_config(path='configs/default.yaml'):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--config', default=str(Path(__file__).parent/'configs/default.yaml'))
+    p.add_argument('--config', default=str(Path(__file__).parent/'configs/dino_base.yaml'))
     p.add_argument('--forward', action='store_true', help='Load pretrained DINOv2 and run one batch')
     args = p.parse_args()
     config = load_config(args.config)

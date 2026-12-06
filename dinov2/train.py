@@ -232,7 +232,7 @@ def validate_training_config(c):
 def main():
     p = argparse.ArgumentParser(); sub = p.add_subparsers(dest='command', required=True)
     for name in ['train', 'all', 'search']:
-        a = sub.add_parser(name); a.add_argument('--config', default=str(Path(__file__).parent/'configs/default.yaml'))
+        a = sub.add_parser(name); a.add_argument('--config', default=str(Path(__file__).parent/'configs/dino_base.yaml'))
         a.add_argument('--epochs', type=int); a.add_argument('--device'); a.add_argument('--output')
     a = sub.add_parser('evaluate'); a.add_argument('--checkpoint', required=True)
     a.add_argument('--data-root'); a.add_argument('--device', default='auto')
